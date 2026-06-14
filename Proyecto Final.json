@@ -1,0 +1,407 @@
+{
+  "v": 12,
+  "name": "Proyecto Final",
+  "folders": [
+    {
+      "v": 12,
+      "name": "AuthService",
+      "folders": [],
+      "requests": [
+        {
+          "v": "17",
+          "name": "Login",
+          "method": "POST",
+          "endpoint": "http://localhost:3000/auth/login",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"username\": \"RegistroE\",\n  \"password\": \"123\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "Validate",
+          "method": "GET",
+          "endpoint": "https://echo.hoppscotch.io",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": [],
+      "variables": [],
+      "description": null,
+      "preRequestScript": "",
+      "testScript": ""
+    },
+    {
+      "v": 12,
+      "name": "UserService",
+      "folders": [],
+      "requests": [
+        {
+          "v": "17",
+          "name": "Registrar",
+          "method": "POST",
+          "endpoint": "http://localhost:3001/users",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjMsInVzZXJuYW1lIjoianVhbiIsImlkUm9sIjoxLCJpYXQiOjE3ODEzOTY3MjMsImV4cCI6MTc4MTQwMDMyM30.iR8oVRoQRN_sHGWokWD5nk5YTlTmYGOzIgPVNc7zt7Y",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"nombre\": \"ResistroExistoso\",\n  \"apellidoPaterno\": \"Hola\",\n  \"apellidoMaterno\": \"Adios\",\n  \"email\": \"Figura22.com\",\n  \"telefono\": \"2289716251\",\n  \"username\": \"RegistroE\",\n  \"password\": \"123\",\n  \"idRol\": 2,\n  \"idTipoUsuario\": 2,\n  \"idProgramaEducativo\": 4\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "Editar",
+          "method": "POST",
+          "endpoint": "http://localhost:3001/users/edit/8",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjMsInVzZXJuYW1lIjoianVhbiIsImlkUm9sIjoxLCJpYXQiOjE3ODEzOTY3MjMsImV4cCI6MTc4MTQwMDMyM30.iR8oVRoQRN_sHGWokWD5nk5YTlTmYGOzIgPVNc7zt7Y",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"nombre\": \"RegistroExitoso Modificado\",\n  \"apellidoPaterno\": \"Hola\",\n  \"apellidoMaterno\": \"Adioos\",\n  \"email\": \"Figura24modificado@gmail.com\",\n  \"telefono\": \"2282700618\",\n  \"idRol\": 2,\n  \"idTipoUsuario\": 2,\n  \"idProgramaEducativo\": 3\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "VerPerfil",
+          "method": "GET",
+          "endpoint": "http://localhost:3001/users/8",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjMsInVzZXJuYW1lIjoianVhbiIsImlkUm9sIjoxLCJpYXQiOjE3ODEzOTY3MjMsImV4cCI6MTc4MTQwMDMyM30.iR8oVRoQRN_sHGWokWD5nk5YTlTmYGOzIgPVNc7zt7Y",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "CambiarEstatus",
+          "method": "POST",
+          "endpoint": "http://localhost:3001/users/status/8",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjMsInVzZXJuYW1lIjoianVhbiIsImlkUm9sIjoxLCJpYXQiOjE3ODE0MDA1NTYsImV4cCI6MTc4MTQwNDE1Nn0.kJomtDCp2gdTIo5tWV5slrzwlhJL9Qmgu96pc7HsM8g",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"estatus\": \"0\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "Validacion",
+          "method": "GET",
+          "endpoint": "http://localhost:3001/users/validate/3",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjMsInVzZXJuYW1lIjoianVhbiIsImlkUm9sIjoxLCJpYXQiOjE3ODEzMTUwNDYsImV4cCI6MTc4MTMxODY0Nn0.cWbyzT6oSNUTI-Ge0_YWkFBHkJTWndo4xRz_RcDrUnQ",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": [],
+      "variables": [],
+      "description": null,
+      "preRequestScript": "",
+      "testScript": ""
+    },
+    {
+      "v": 12,
+      "name": "VehicleService",
+      "folders": [],
+      "requests": [
+        {
+          "v": "17",
+          "name": "Registrar",
+          "method": "POST",
+          "endpoint": "http://localhost:9090/VehicleService/api/vehicles",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjgsInVzZXJuYW1lIjoiUmVnaXN0cm9FIiwiaWRSb2wiOjIsImlhdCI6MTc4MTM5OTY2OCwiZXhwIjoxNzgxNDAzMjY4fQ.vDQhEdYvQU_jBbXhon1Nvs_nd_KJHNyEwGtEQk0tV5w",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"claveVehiculo\": \"VEH0014\",\n  \"idModelo\": 1,\n  \"placa\": \"REGISTRAS\",\n  \"color\": \"Blanco\",\n  \"anio\": 2026,\n  \"descripcion\": \"PruebaRegistro\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "Editar",
+          "method": "POST",
+          "endpoint": "http://localhost:9090/VehicleService/api/vehicles/update",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjgsInVzZXJuYW1lIjoiUmVnaXN0cm9FIiwiaWRSb2wiOjIsImlhdCI6MTc4MTM5OTY2OCwiZXhwIjoxNzgxNDAzMjY4fQ.vDQhEdYvQU_jBbXhon1Nvs_nd_KJHNyEwGtEQk0tV5w",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"idUsuario\": 8,\n  \"idVehiculo\": 8,\n  \"idModelo\": 1,\n  \"placa\": \"REGISTM\",\n  \"color\": \"Azul\",\n  \"anio\": 2026,\n  \"descripcion\": \"Vehiculo actualizado\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "CambiarEstatus",
+          "method": "POST",
+          "endpoint": "http://localhost:9090/VehicleService/api/vehicles/status",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjgsInVzZXJuYW1lIjoiUmVnaXN0cm9FIiwiaWRSb2wiOjIsImlhdCI6MTc4MTM5OTY2OCwiZXhwIjoxNzgxNDAzMjY4fQ.vDQhEdYvQU_jBbXhon1Nvs_nd_KJHNyEwGtEQk0tV5w",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"idVehiculo\": 8,\n  \"estatus\": 0\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "Validacion",
+          "method": "GET",
+          "endpoint": "http://localhost:9090/VehicleService/api/vehicles/validate/5/ABC123",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjMsInVzZXJuYW1lIjoianVhbiIsImlkUm9sIjoxLCJpYXQiOjE3ODEzMTY2ODIsImV4cCI6MTc4MTMyMDI4Mn0.8X55VzlUBqL5WqQsh-szgr93A9fl6dugQADfp4u3kZA",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "BuscarVehiculo",
+          "method": "GET",
+          "endpoint": "http://localhost:9090/VehicleService/api/vehicles/3",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjMsInVzZXJuYW1lIjoianVhbiIsImlkUm9sIjoxLCJpYXQiOjE3ODEzOTY3MjMsImV4cCI6MTc4MTQwMDMyM30.iR8oVRoQRN_sHGWokWD5nk5YTlTmYGOzIgPVNc7zt7Y",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        }
+      ],
+      "auth": {
+        "authActive": true,
+        "authType": "inherit"
+      },
+      "headers": [],
+      "variables": [],
+      "description": null,
+      "preRequestScript": "",
+      "testScript": ""
+    },
+    {
+      "v": 12,
+      "name": "ParkingService",
+      "folders": [],
+      "requests": [
+        {
+          "v": "17",
+          "name": "Obtener espacios",
+          "method": "GET",
+          "endpoint": "http://localhost:9090/parkingService/api/parking/spaces",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "Entrada",
+          "method": "POST",
+          "endpoint": "http://localhost:9090/parkingService/api/parking/entry",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjMsInVzZXJuYW1lIjoianVhbiIsImlkUm9sIjoxLCJpYXQiOjE3ODEzMzUxMjYsImV4cCI6MTc4MTMzODcyNn0.9ypE_Q2iKVGkTedxZmg-XKgZUmcYKMbH5K0aXlpu104",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"idUsuario\": 3,\n  \"placa\": \"PREBAV\",\n  \"idEspacio\": 1\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "Salida",
+          "method": "POST",
+          "endpoint": "http://localhost:9090/parkingService/api/parking/exit",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZFVzdWFyaW8iOjgsInVzZXJuYW1lIjoiUmVnaXN0cm9FIiwiaWRSb2wiOjIsImlhdCI6MTc4MTM5OTY2OCwiZXhwIjoxNzgxNDAzMjY4fQ.vDQhEdYvQU_jBbXhon1Nvs_nd_KJHNyEwGtEQk0tV5w",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"idUsuario\": 8,\n  \"placa\": \"REGISTM\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": [],
+      "variables": [],
+      "description": null,
+      "preRequestScript": "",
+      "testScript": ""
+    }
+  ],
+  "requests": [],
+  "auth": {
+    "authActive": true,
+    "authType": "none"
+  },
+  "headers": [],
+  "variables": [],
+  "description": "",
+  "preRequestScript": "",
+  "testScript": ""
+}

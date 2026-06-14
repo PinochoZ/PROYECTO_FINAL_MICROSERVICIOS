@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="Vehicle">
+
+    <select id="findByUser"
+            parameterType="int"
+            resultType="proyecto.vehicleservice.model.pojos.Vehicle">
+
+        SELECT
+            idUsuario,
+            idVehiculo,
+            claveVehiculo,
+            idModelo,
+            modelo,
+            idMarca,
+            marca,
+            placa,
+            color,
+            anio,
+            descripcion,
+            estatus
+        FROM vehiculofullinfo
+        WHERE idUsuario = #{idUsuario}
+
+    </select>
+    
+    <insert id="insertVehicle"
+            parameterType="proyecto.vehicleservice.dto.VehicleRequest">
+
+        INSERT INTO vehiculo
+        (
+            idUsuario,
+            claveVehiculo,
+            idModelo,
+            placa,
+            color,
+            anio,
+            descripcion,
+            estatus
+        )
+        VALUES
+        (
+            #{idUsuario},
+            #{claveVehiculo},
+            #{idModelo},
+            #{placa},
+            #{color},
+            #{anio},
+            #{descripcion},
+            1
+        )
+
+    </insert>
+    <select id="countByPlaca"
+            parameterType="string"
+            resultType="int">
+
+        SELECT COUNT(*)
+        FROM vehiculo
+        WHERE placa = #{placa}
+
+    </select>
+    <select id="countActiveVehicles"
+            parameterType="int"
+            resultType="int">
+        SELECT COUNT(*)
+        FROM vehiculo
+        WHERE idUsuario = #{idUsuario}
+        AND estatus = 1
+    </select>
+    <update id="updateVehicle"
+            parameterType="proyecto.vehicleservice.dto.VehicleRequest">
+
+        UPDATE vehiculo
+        SET
+            idModelo = #{idModelo},
+            placa = #{placa},
+            color = #{color},
+            anio = #{anio},
+            descripcion = #{descripcion}
+        WHERE idVehiculo = #{idVehiculo}
+        AND idUsuario = #{idUsuario}
+
+    </update>
+    <select id="countByPlacaUpdate"
+            parameterType="map"
+            resultType="int">
+
+        SELECT COUNT(*)
+        FROM vehiculo
+        WHERE placa = #{placa}
+        AND NOT idVehiculo = #{idVehiculo}
+
+    </select>
+    
+    <update id="updateStatus"
+            parameterType="proyecto.vehicleservice.dto.StatusRequest">
+
+        UPDATE vehiculo
+        SET estatus = #{estatus}
+        WHERE idVehiculo = #{idVehiculo}
+          AND idUsuario = #{idUsuario}
+
+    </update>
+    
+    <select id="vehicleBelongsToUser"
+            resultType="int">
+
+        SELECT COUNT(*)
+        FROM vehiculo
+        WHERE idVehiculo = #{idVehiculo}
+          AND idUsuario = #{idUsuario}
+
+    </select>
+    
+    <select id="findActiveVehicleByUserAndPlate"
+            parameterType="map"
+            resultType="proyecto.vehicleservice.model.pojos.Vehicle">
+
+        SELECT
+            idVehiculo,
+            idUsuario,
+            claveVehiculo,
+            idModelo,
+            placa,
+            color,
+            anio,
+            descripcion,
+            estatus
+        FROM vehiculo
+        WHERE idUsuario = #{idUsuario}
+          AND placa = #{placa}
+          AND estatus = 1
+
+        LIMIT 1
+
+    </select>
+    
+    <select id="findByPlate"
+            parameterType="string"
+            resultType="proyecto.vehicleservice.model.pojos.Vehicle">
+        SELECT
+            idVehiculo,
+            idUsuario,
+            claveVehiculo,
+            idModelo,
+            placa,
+            color,
+            anio,
+            descripcion,
+            estatus
+        FROM vehiculo
+        WHERE placa = #{placa}
+        LIMIT 1
+    </select>
+
+</mapper>
